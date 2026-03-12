@@ -20,6 +20,88 @@ Real estate investment intelligence delivered as an **OpenClaw plugin**. PropCla
 | `doc-search` | 🔧 Stub | Semantic search across uploaded deal documents |
 | `doc-extract` | 🔧 Stub | Extract structured data from rent rolls, financials, OM |
 
+## Using the Skills
+
+Skills are invoked by talking to OpenClaw naturally. The AI maps your request to the right skill and passes the parameters automatically.
+
+### deal-search
+
+Find commercial real estate deals from CoStar by location, asset class, and price criteria.
+
+```
+"Find multifamily deals in Austin under $10M"
+"Show me industrial properties in Dallas with cap rates above 6%"
+"Search for office deals in Manhattan between $20M and $50M"
+```
+
+| Parameter | Type | Description |
+|---|---|---|
+| `location` | string | City, state, or address — e.g. `"Austin, TX"` |
+| `asset_class` | string | `office`, `retail`, `industrial`, `multifamily`, `mixed-use`, `hospitality`, `land` |
+| `min_price` / `max_price` | number | Price range in USD |
+| `min_cap_rate` / `max_cap_rate` | number | Cap rate range as decimal — e.g. `0.06` for 6% |
+| `limit` | integer | Max results (default 20, max 100) |
+| `use_cache` | boolean | Use cached deals first; set `false` to force a live CoStar call (default `true`) |
+
+Results include deal ID, address, price, NOI, and cap rate. Pass a `deal_id` to `underwrite` to build a DCF model.
+
+---
+
+### underwrite
+
+Run a full DCF model on a deal. Produces IRR, equity multiple, DSCR, LTV, a sensitivity matrix, an investment memo, and an Excel file.
+
+```
+"Underwrite deal_abc123 at $5M with a 7-year hold, 65% LTV at 6.5% interest"
+"Run an all-cash underwriting on deal_xyz at $8.5M with a 5% exit cap"
+```
+
+| Parameter | Type | Description |
+|---|---|---|
+| `deal_id` | string | **Required.** Deal ID from `deal-search` |
+| `purchase_price` | number | **Required.** Purchase price in USD |
+| `hold_years` | integer | Hold period in years (default from config) |
+| `exit_cap_rate` | number | Exit cap rate as decimal (default ~5.5%) |
+| `rent_growth_rate` | number | Annual rent growth — e.g. `0.03` for 3% (default) |
+| `vacancy_rate` | number | Vacancy/credit loss rate (default `0.05`) |
+| `loan_amount` | number | Loan amount in USD; omit for all-cash |
+| `interest_rate` | number | Annual interest rate as decimal — e.g. `0.065` |
+| `loan_term_years` | integer | Loan amortization period |
+
+**Risk flags:** if Year 1 DSCR falls below 1.1 or LTV exceeds 75%, the skill sets a `hitlRequired` flag and pauses for human approval before saving results.
+
+---
+
+### portfolio-status
+
+Get a snapshot of portfolio health across all funds or a specific fund.
+
+```
+"How is my portfolio performing?"
+"Show detailed status for fund_xyz"
+"Export my portfolio to CSV"
+```
+
+| Parameter | Type | Description |
+|---|---|---|
+| `fund_id` | string | Limit to one fund; omit for all funds |
+| `output_format` | string | `summary` (default), `detailed` (with per-property table), or `csv` |
+
+Output includes total NOI, average occupancy, average DSCR, and a RAG status breakdown:
+- 🟢 **Green** — all metrics within normal range
+- 🟡 **Amber** — one or more metrics approaching thresholds
+- 🔴 **Red** — covenant at risk or already violated
+
+---
+
+### Typical workflow
+
+```
+1. "Find multifamily deals in Austin under $10M"         ← deal-search
+2. "Underwrite deal_abc123 at $4.8M, 65% LTV at 6.5%"  ← underwrite
+3. "How does this compare to my current portfolio?"      ← portfolio-status
+```
+
 ## Requirements
 
 - Node.js 22+
