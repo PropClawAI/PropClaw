@@ -1,0 +1,50 @@
+{
+  "name": "@propclaw/enterprise-pack",
+  "version": "1.0.0",
+  "description": "PropClaw Enterprise Skill Pack — OpenClaw plugin for real estate investment intelligence",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./config/loader.js": {
+      "import": "./dist/config/loader.js",
+      "types": "./dist/config/loader.d.ts"
+    },
+    "./config/schema.js": {
+      "import": "./dist/config/schema.js",
+      "types": "./dist/config/schema.d.ts"
+    },
+    "./data/db.js": {
+      "import": "./dist/data/db.js",
+      "types": "./dist/data/db.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc -w",
+    "type-check": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "files": ["dist", "skills", "assets", "plugin.json"],
+  "keywords": ["openclaw", "propclaw", "real-estate", "investment", "skill-pack"],
+  "dependencies": {
+    "better-sqlite3": "^11.5.0",
+    "undici": "^7.2.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  },
+  "peerDependencies": {
+    "openclaw": "*"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

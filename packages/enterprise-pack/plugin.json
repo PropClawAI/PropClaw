@@ -1,0 +1,25 @@
+{
+  "id": "propclaw",
+  "name": "PropClaw Enterprise",
+  "version": "1.0.0",
+  "description": "Real estate investment intelligence — deal sourcing, underwriting, portfolio monitoring, LP relations, market intelligence, and document analysis.",
+  "skills": [
+    "deal-search",
+    "deal-fetch",
+    "deal-score",
+    "underwrite",
+    "comps-pull",
+    "portfolio-status",
+    "covenant-check",
+    "lp-draft",
+    "lp-query",
+    "market-pulse",
+    "alert-subscribe",
+    "doc-search",
+    "doc-extract"
+  ],
+  "configSchema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "$ref": "./assets/config/propclaw.schema.json"
+  }
+}

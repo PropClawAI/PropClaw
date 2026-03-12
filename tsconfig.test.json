@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "module": "CommonJS",
+    "moduleResolution": "node",
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "paths": {
+      "@propclaw/enterprise-pack": ["./packages/enterprise-pack/src/index.ts"],
+      "@propclaw/enterprise-pack/*": ["./packages/enterprise-pack/src/*"]
+    }
+  },
+  "include": ["tests/**/*.ts", "packages/*/src/**/*.ts"]
+}

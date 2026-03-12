@@ -1,0 +1,60 @@
+{
+  "dbPath": "~/.openclaw/propclaw/propclaw.db",
+  "integrations": {
+    "costar": {
+      "apiKey": "env:COSTAR_API_KEY",
+      "baseUrl": "https://api.costar.com/v2",
+      "rateLimit": 100,
+      "cacheHours": 24
+    },
+    "fred": {
+      "apiKey": "env:FRED_API_KEY",
+      "cacheHours": 12
+    }
+  },
+  "rbac": {
+    "roles": {
+      "analyst": {
+        "skills": ["deal-search", "deal-fetch", "deal-score", "underwrite", "comps-pull"]
+      },
+      "fund-admin": {
+        "skills": ["portfolio-status", "covenant-check", "lp-draft", "lp-query", "market-pulse", "alert-subscribe"]
+      },
+      "compliance": {
+        "skills": ["covenant-check", "doc-search", "doc-extract"]
+      }
+    }
+  },
+  "security": {
+    "piiEncryptionKey": "env:PROPCLAW_PII_KEY",
+    "auditLogPath": "~/.openclaw/logs/propclaw-audit.jsonl",
+    "auditLogToDb": true,
+    "hitlRules": [
+      { "skill": "lp-draft", "condition": "send:true", "approvers": [], "channel": "slack" },
+      { "skill": "underwrite", "condition": "dscr<1.1 || ltv>0.75", "approvers": [], "channel": "slack" }
+    ]
+  },
+  "underwriting": {
+    "riskThresholds": {
+      "dscr": 1.1,
+      "ltv": 0.75
+    },
+    "defaultHoldYears": 5,
+    "defaultExitCapRate": 0.055,
+    "pythonBin": "python3",
+    "outputDir": "~/.openclaw/propclaw/underwriting"
+  },
+  "dealMonitor": {
+    "enabled": false,
+    "pollIntervalHours": 4,
+    "criteria": [
+      {
+        "location": "Austin, TX",
+        "assetClass": "multifamily",
+        "maxPrice": 20000000,
+        "minCapRate": 0.05
+      }
+    ],
+    "minScore": 70
+  }
+}
